@@ -1,0 +1,1 @@
+export const storage={get(key,fallback){try{return JSON.parse(localStorage.getItem(`ep_${key}`))??fallback}catch{return fallback}},set(key,value){localStorage.setItem(`ep_${key}`,JSON.stringify(value))},remove(key){localStorage.removeItem(`ep_${key}`)}};

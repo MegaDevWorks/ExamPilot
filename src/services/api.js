@@ -1,0 +1,1 @@
+const BASE=import.meta.env.VITE_API_BASE_URL||'/api';export async function api(path,options={}){const response=await fetch(`${BASE}${path}`,{...options,credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})}});if(!response.ok)throw new Error(`API request failed (${response.status})`);return response.status===204?null:response.json();}
